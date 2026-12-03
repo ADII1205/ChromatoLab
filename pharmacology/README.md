@@ -4,6 +4,9 @@
 
 The instrument opens straight into a workspace: experiment setup on the left, signal trace, concentration–response curve, analysis, and acquisition log on the right. A single response can be recorded manually, or the remaining virtual concentrations can be acquired in sequence.
 
+## Animated practicals
+[Acid–base titration](https://chromatolab-pharm.vercel.app/practical.html?lab=titration), [sieve analysis](https://chromatolab-pharm.vercel.app/practical.html?lab=sieve), and [tablet friability](https://chromatolab-pharm.vercel.app/practical.html?lab=friability) include interactive instruments, optional guides, alternate sample sets, and CSV exports. Run `node --test practical-model.test.mjs` to test the simulator state and result calculations. These are classroom models, not validated laboratory procedures.
+
 ## Common experiments by subject
 [Open the practical index](https://chromatolab-pharm.vercel.app/experiments.html) to browse a curated set of revision topics and open their PCI syllabus sections. Interactive simulator links are shown only where a related virtual exercise exists. The bench supports tap-to-transfer on touchscreens and desktop drag from the pipette to the vessels.
 
