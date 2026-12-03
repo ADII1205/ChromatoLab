@@ -4,6 +4,9 @@
 
 The instrument opens straight into a workspace: experiment setup on the left, signal trace, concentration–response curve, analysis, and acquisition log on the right. A single response can be recorded manually, or the remaining virtual concentrations can be acquired in sequence.
 
+## PCI syllabus reference
+The [syllabus browser](https://chromatolab-pharm.vercel.app/syllabus.html) indexes course titles and codes across all eight semesters for both PCI editions. Practical rows open the relevant official PDF page. The original documents define the requirements; this index is not a wet-lab guide. Run its tests with `node --test pci.test.mjs`.
+
 ## Exercises
 - **Graded response:** Build a concentration–response curve point by point.
 - **Competitive antagonism:** Acquire A (reference agonist) and B (with antagonist). Compare the rightward shift with the similar observed maximum.
