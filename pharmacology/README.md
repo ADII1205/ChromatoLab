@@ -1,0 +1,15 @@
+# ChromatoLab | Experimental Pharmacology
+
+[Open the virtual instrument](https://chromatolab-pharm.vercel.app/) · [Chemistry Studio](https://chromatolab-studio.vercel.app/) · [Original TLC simulator](https://chromatolab-tan.vercel.app/)
+
+The instrument opens straight into a workspace: experiment setup on the left, signal trace, concentration–response curve, analysis, and acquisition log on the right. A single response can be recorded manually, or the remaining virtual concentrations can be acquired in sequence.
+
+## Exercises
+- **Graded response:** Build a concentration–response curve point by point.
+- **Competitive antagonism:** Acquire A (reference agonist) and B (with antagonist). Compare the rightward shift with the similar observed maximum.
+- **Partial agonism:** Compare potency and maximal response without normalizing each condition to its own maximum.
+
+The time traces and measurements are synthetic. Responses use an idealized Hill function. The apparent EC₅₀ is estimated from the observed midpoint via interpolation on the log concentration axis; it is not a four-parameter fit. Incomplete curves are intentionally not assigned an EC₅₀. Values and timing are for the simulator only; this does not model an actual preparation, laboratory protocol, or clinical dose. [Concept reference: Assay Guidance Manual](https://ncbi.nlm.nih.gov/sites/books/NBK91994/?report=printable).
+
+## Development
+Serve this folder with `python3 -m http.server 8000` and open http://localhost:8000. Run `node --test response.test.mjs`. No dependencies or account needed. Notes and run history are browser-local. The response table and selected trace have separate CSV exports.
