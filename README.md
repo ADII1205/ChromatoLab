@@ -1,6 +1,6 @@
 # ChromatoLab
 
-**[Open the live demo](https://adii1205.github.io/ChromatoLab/)**
+**[Open the live demo on Vercel ↗](https://chromatolab-tan.vercel.app/)** · [GitHub Pages mirror](https://adii1205.github.io/ChromatoLab/)
 
 **A browser-based thin-layer chromatography practice bench.** Pick a modeled mixture, vary solvent strength and sample load, watch the plate develop, then record a measured retention factor in a local notebook.
 
