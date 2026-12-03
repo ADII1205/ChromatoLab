@@ -1,5 +1,9 @@
 # ChromatoLab
 
+**[Open Experimental Pharmacology ↗](https://chromatolab-pharm.vercel.app/)** · [Instrument source and tests](pharmacology/)
+
+Acquire a virtual concentration series, replay individual traces, compare responses on a log scale, and estimate apparent EC₅₀. The chemistry and TLC tools stay available below.
+
 **[Open ChromatoLab Studio ↗](https://chromatolab-studio.vercel.app/)** · [Studio source and tests](studio/)
 
 Studio is the expanded B.Pharm workspace: a virtual thermal/mixing bench, 20 model materials, and a searchable library of 1,000 synthetic cases across 40 practical topics. The original TLC simulator remains available below.
