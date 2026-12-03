@@ -4,6 +4,9 @@
 
 The instrument opens straight into a workspace: experiment setup on the left, signal trace, concentration–response curve, analysis, and acquisition log on the right. A single response can be recorded manually, or the remaining virtual concentrations can be acquired in sequence.
 
+## Hands-on colorimetry
+[Open the glassware bench](https://chromatolab-pharm.vercel.app/wetlab.html). Prepare a water blank and three virtual dye standards using the graduated pipette, tubes and cuvette. Record absorbance readings, estimate a blinded concentration, and export the record. The guide can be hidden for independent practice. Run `node --test glassware.test.mjs`. Bench values are synthetic.
+
 ## PCI syllabus reference
 The [syllabus browser](https://chromatolab-pharm.vercel.app/syllabus.html) indexes course titles and codes across all eight semesters for both PCI editions. Practical rows open the relevant official PDF page. The original documents define the requirements; this index is not a wet-lab guide. Run its tests with `node --test pci.test.mjs`.
 

@@ -21,6 +21,7 @@ function render(){
   const isPractical=['P','O'].includes(c.type);
   refs.append(link((isPractical?'PCI practicals':c.type==='X'?'PCI requirements':'PCI reference')+' · p. '+c.page,v.pdf+'#page='+c.page));
   if(scheme==='legacy'&&['BP408P','BP507P','BP810ET'].includes(c.code)||scheme==='revised'&&['BP309P','BP410P','BP510P'].includes(c.code)){const note=create('small');note.append(link('Related simulator ↗','./'));refs.append(note);}
+  if(scheme==='legacy'&&['BP108P','BP705P'].includes(c.code)||scheme==='revised'&&['BP111P','BP609P','BP709P'].includes(c.code)){const note=create('small');note.append(link('Related colorimetry bench ↗','./wetlab.html'));refs.append(note);}
   row.append(code,title,refs);container.append(row);
  }
 }
