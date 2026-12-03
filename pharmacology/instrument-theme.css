@@ -1,0 +1,70 @@
+/* ChromatoLab instrument system. Layout, color, and typography only. */
+:root{
+ color-scheme:light;--page:#f3f6f9;--paper:#fff;--ink:#142337;--dim:#4c5d70;
+ --line:#c9d5e1;--soft:#edf3f8;--navy:#173858;--accent:#155a94;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+ --green:#264f5e;--acid:#b6e4fb;--card:#fff;
+ font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--page);
+}
+body{background:var(--page)}
+header{background:#fff;color:var(--ink);border-bottom:1px solid #b9ccde;min-height:58px;box-shadow:inset 0 3px 0 #195184}
+header a,.brand{color:#163957;text-decoration:none}
+header nav{gap:clamp(10px,2vw,20px)}
+header nav a{padding:4px 0;border-bottom:1px solid transparent;font-weight:660}
+header nav a:hover{color:#004980;border-color:#004980}
+.brand{gap:9px}
+.brand>span,.brand>b:first-child{display:inline-grid;place-items:center;min-width:31px;min-height:29px;border:1px solid #215d8a;background:#174671;color:#fff;border-radius:4px;padding:2px 5px;font:760 .76rem var(--mono)}
+.brand>b:not(:first-child){color:#516477;border-color:#c8d4df}
+a{color:#125485;text-underline-offset:.2em}
+main{max-width:1260px}
+.runhead h1,.heading h1{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:clamp(1.8rem,4.35vw,3.25rem);font-weight:740;line-height:1.05;letter-spacing:-.044em;margin:4px 0 8px;color:#10263e}
+.runhead,.heading{padding:8px 0 7px}
+.runhead p,.heading .code,.deckhead>div>p{color:#275e89;font-weight:750;letter-spacing:.075em}
+.pill,.signal{background:#e9f2fb;color:#194b74;border:1px solid #b6cadc;border-radius:4px;padding:3px 7px}
+.description,.intro,.heading p{color:#485b70;line-height:1.55}
+.card,.panel,.bench,.paper,.instrument,aside:not(:has(.card)) {background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 2px #1436550b}
+aside:has(.card),aside:has(.instrument){background:transparent;border:0;box-shadow:none}
+.bar,.module-title,.toolhead,.semester{background:#eef3f8;border-color:var(--line);color:#193550;min-height:39px}
+.bar h2,.module-title h2,.toolhead h2{letter-spacing:.006em;color:#193550;font-weight:740}
+.module-title small,.toolhead span{color:#4a627a}
+button,select,input:not([type=checkbox]):not([type=range]),textarea{border-color:#9db0c2;background:#fff;color:#193653;border-radius:4px}
+button:hover:not(:disabled){background:#e8f1fb;color:#143f68;border-color:#6d93b6}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #1874c4;outline-offset:2px}
+.controls .primary,button.action,button.measure{background:#185989;border-color:#185989;color:white}
+.controls .primary:hover:not(:disabled),button.action:hover:not(:disabled),button.measure:hover:not(:disabled){background:#104773;color:#fff}
+th{background:#edf3f9}th,td,.subject-block,dl div{border-color:#dbe4ed}
+td,dd,.readout,.display strong,.instrument .display,.result,#interpret,.plotcaption{font-variant-numeric:tabular-nums}
+.labdeck{background:#f9fbfd;color:#18334d;border:1px solid #c4d4e3;border-top:3px solid #215a88;border-radius:5px;padding:clamp(11px,2.3vw,20px);margin-top:11px}
+.deckhead h2{font-size:clamp(1.1rem,2.7vw,1.55rem);font-weight:730;margin-top:4px}
+.deckhead a{color:#24577e}
+.labcards{gap:9px}
+.labcard{background:#fff;border:1px solid #c1d1e1;border-radius:5px;padding:10px;color:#15334e;box-shadow:none;transition:background .15s,border-color .15s}
+.labcard:hover{background:#edf5fc;color:#112e4a;border-color:#6e9abe}
+.labcard .schematic{background:#eaf2fa;border-color:#bed1e2;color:#235980;border-radius:4px}
+.labcard .schematic span{border-color:#bed1e2}
+.labcopy small{color:#245c87;font-weight:750}
+.labcopy strong{font-weight:740;font-size:.94rem;line-height:1.18}
+.labcopy>span{color:#475d70}
+.enter{font-size:.98rem;color:#225880}
+#subjects [aria-pressed=true],.sem button[aria-pressed=true],.tabs [aria-pressed=true],.station button[aria-pressed=true]{background:#e7f1fa;color:#153e66;border-color:#7da0bd}
+.course-block{background:#fff;border-color:#cedbe7;border-radius:4px}
+.course-block h4{background:#eef3f8;color:#29465f}
+.course-block li{border-color:#dce6ee}
+.course-block .launch{background:#edf5fc;color:#184c75;border-color:#a5bed5;border-radius:4px;font-weight:660}
+.graph{background:#142b3c;border-top:1px solid #1a3650}
+.plotcaption,.plotfoot{background:#eef3f8;color:#334d63}
+.worktop{background:linear-gradient(#e4ecf3 0 74%,#8da6ba 74% 75%,#c3d1dd 75%);border-bottom:1px solid #adc1d3;min-height:0}
+.worktop::before{content:"";position:absolute;inset:0 0 26%;background:repeating-linear-gradient(90deg,transparent 0 29px,#496d9320 29px 30px),repeating-linear-gradient(0deg,transparent 0 29px,#496d9313 29px 30px);pointer-events:none}
+.worktop svg,.runner{position:relative}
+.worktop text:not(.display){fill:#284761}
+.runner{background:#eff4f9;color:#345776}
+.worktop[data-running=true] .runner{background:#e2effb;color:#174d77}
+.surface{background:linear-gradient(180deg,#e7edf4 0 67%,#95acbf 67% 69%,#cbd8e3 69%);border-bottom-color:#8da4ba}
+.station{background:#f4f8fc;border-color:#b5c7d8;border-radius:4px;color:#22415d}
+.vessels button{background:linear-gradient(#f4f8fb 0 62%,#cfdae6 62% 68%,#e0e8f0 68%);border-color:#9badc0;box-shadow:0 2px 0 #8298ae}
+.vessels button small{color:#36556d}
+.vessels button:hover:not(:disabled){background:#edf5fd}
+.vessels [aria-pressed=true],.vessels [data-hover=true]{background:#e2f0fc!important;border-color:#28658e!important;outline-color:#28658e!important}
+.instrument .display{background:#172e44;color:#d1efff;border-color:#5a84a4;border-radius:4px}
+.result{color:#194f79}.muted,.quiet,footer,#interpret{color:#486077}
+@media(max-width:730px){header{padding-left:13px;padding-right:13px}.brand{flex-wrap:wrap}.heading label{max-width:100%}.heading select{width:100%}.runhead h1,.heading h1{font-size:clamp(1.75rem,7.2vw,2.6rem)}.bar,.module-title,.toolhead{min-height:35px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}.labcard{transition:none}}
