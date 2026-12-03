@@ -1,0 +1,63 @@
+/* Instrument notebook theme. Shared by the catalog and all bench pages.
+   No external fonts or runtime styling dependencies. */
+:root{
+ color-scheme:light;--page:#f5f1e8;--paper:#fffdf8;--ink:#24312f;--dim:#4b5a54;
+ --line:#c8cabe;--accent:#254b43;--accent-dark:#183a34;--label:#3b5a50;
+ --red:#a8563e;--mono:ui-monospace,Consolas,monospace;--display:Georgia,"Times New Roman",serif;
+ font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--page);
+}
+body{background:linear-gradient(90deg,#e8e2d459 1px,transparent 1px),var(--page);background-size:32px 100%}
+header{background:#233732;color:#faf4e9;border-bottom:3px solid #ac6a52;min-height:55px}
+header a,.brand{color:#fcf4e6;text-decoration:none}
+header nav a{padding:5px 0;border-bottom:1px solid transparent}
+header nav a:hover{color:#fff;border-color:#d5a48a}
+.brand>span,.brand>b:first-child{display:inline-grid;place-items:center;min-width:30px;min-height:26px;border:1px solid #bacbbd;background:#efe8d8;color:#293b34;border-radius:2px;padding:0 4px;font-size:.75rem}
+.brand>b:not(:first-child){color:#dfe6dd;border-color:#718279}
+a{color:var(--accent-dark);text-underline-offset:.22em}
+.runhead h1,.heading h1{font-family:var(--display);font-size:clamp(2rem,5.8vw,4.1rem);font-weight:500;line-height:1.04;letter-spacing:-.038em;margin:4px 0 7px}
+.runhead p,.heading .code,.deckhead>div>p{color:#6c402e;font-weight:750;letter-spacing:.075em}
+.runhead{padding-top:5px}
+.pill,.signal{background:#f1e5d6;color:#5e4437;border:1px solid #c4aa96;border-radius:3px;padding:3px 6px}
+.description,.intro,.heading p{color:#46564f;line-height:1.5}
+.card,.panel,.bench,.paper,.instrument,aside:not(:has(.card)) {background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 2px 0 #d4ccb833}
+aside:has(.card),aside:has(.instrument){background:transparent;border:0;box-shadow:none}
+.bar,.module-title,.toolhead,.semester{background:#ebe8de;border-color:var(--line);color:#2b3d35}
+.bar h2,.module-title h2,.toolhead h2{letter-spacing:.005em;color:#293e36}
+.module-title small,.toolhead span{color:#495a50}
+button,select,input:not([type=checkbox]):not([type=range]),textarea{border-color:#a5b1a5;background:#fffdf7;color:#233a32;border-radius:3px}
+button:hover:not(:disabled){background:#e5eddf;color:#203d34;border-color:#688579}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #ac5540;outline-offset:3px}
+.controls .primary,button.action,button.measure{background:#285548;border-color:#285548;color:#fff8ec}
+.controls .primary:hover:not(:disabled),button.action:hover:not(:disabled),button.measure:hover:not(:disabled){background:#193e34;color:#fff}
+th{background:#eeede4}th,td,.subject-block,dl div{border-color:#dbded2}
+.labdeck{background:#ebe6d9;color:#243731;border:1px solid #c8c3b3;border-top:3px solid #29483f;border-radius:4px;padding:clamp(10px,2vw,17px);margin-top:12px}
+.deckhead h2{font:500 clamp(1.2rem,3vw,1.75rem) var(--display);margin-top:3px}
+.deckhead a{color:#264a3d}
+.labcards{gap:9px}
+.labcard{background:var(--paper);border:1px solid #b5b9a9;border-radius:3px;padding:9px 10px;color:#233933;box-shadow:0 1px 0 #b6b09d7a}
+.labcard:hover{background:#f2f4e9;color:#1e3c32;border-color:#7b9180}
+.labcard .schematic{background:#e8ece0;border-color:#bec8b9;color:#315b4f;border-radius:2px}
+.labcard .schematic span{border-color:#bec8b9}
+.labcopy small{color:#6d4938;font-weight:750}
+.labcopy strong{font-family:var(--display);font-weight:700;font-size:1rem;line-height:1.14}
+.labcopy>span{color:#4a5a52}
+.enter{font-size:.98rem;color:#365d50}
+#subjects [aria-pressed=true],.sem button[aria-pressed=true],.tabs [aria-pressed=true]{background:#e2ebe0;color:#203b32;border-color:#879c8f}
+.course-block{background:#faf9f2;border-color:#c8cabe;border-radius:3px}
+.course-block h4{background:#efede3;color:#34463f}
+.course-block li{border-color:#e1e0d5}
+.course-block .launch{background:#eef0e6;color:#234c3e;border-color:#899f8e;border-radius:2px;font-weight:650}
+.graph{background:#182d31;border-top:1px solid #15292b}
+.plotcaption,.plotfoot{background:#eeeee5;color:#394f47}
+.worktop{background:linear-gradient(#e1e8df 0 74%,#74877d 74% 75%,#bfccbc 75%);border-bottom:1px solid #b7c1b2}
+.worktop::before{content:"";position:absolute;inset:0 0 26%;background:repeating-linear-gradient(90deg,transparent 0 34px,#728d7914 34px 35px);pointer-events:none}
+.worktop svg,.runner{position:relative}
+.surface{background:linear-gradient(180deg,#d8ddd3 0 67%,#747f75 67% 69%,#a3ad9e 69%);border-bottom-color:#405a50}
+.station{background:#eeeee2;border-color:#a5b3a6;border-radius:3px}
+.vessels button{background:linear-gradient(#edf0e6 0 62%,#c3cdc0 62% 68%,#dde3d7 68%);border-color:#879b90}
+.vessels button:hover:not(:disabled){background:#ecefdb}
+.vessels [aria-pressed=true],.vessels [data-hover=true]{background:#e6edd6!important}
+.instrument .display{background:#203a33;color:#dcf5cd;border-color:#577a68;border-radius:3px}
+.result{color:#204c3d}.muted,.quiet,footer,#interpret{color:#455950}
+@media(max-width:730px){header{padding-left:13px;padding-right:13px}.brand{flex-wrap:wrap}.heading label{max-width:100%}.heading select{width:100%}.runhead h1,.heading h1{font-size:clamp(1.9rem,8.8vw,2.85rem)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
