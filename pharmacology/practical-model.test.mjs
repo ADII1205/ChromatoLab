@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {make,perform,records,resultCsv,visual} from './practical-model.mjs';
+const go=(s,id,arg)=>{const r=perform(s,id,arg);assert.equal(r.ok,true,r.message);};
+const setup=()=>{const s=make('titration');go(s,'burette');go(s,'flask');return s;};
+test('titration moves through near-endpoint colors and calculates the result',()=>{const s=setup();for(let i=0;i<13;i++)go(s,'add',10);assert.equal(visual(s),'near');for(let i=0;i<4;i++)go(s,'add',1);assert.equal(visual(s),'endpoint');go(s,'record');assert.ok(Math.abs(s.result.value-.067)<1e-10);assert.match(resultCsv(s),/0.0670 mol\/L/);});
+test('rejects titration overshoot and wrong delivery units',()=>{const s=setup();assert.equal(perform(s,'add',2).ok,false);for(let i=0;i<14;i++)go(s,'add',10);assert.equal(visual(s),'overshot');assert.equal(perform(s,'record').ok,false);});
+test('sieve requires all four weights before calculating recovery',()=>{const s=make('sieve');assert.equal(perform(s,'weigh',0).ok,false);go(s,'load');go(s,'run');go(s,'finish');for(let i=0;i<3;i++)go(s,'weigh',i);assert.equal(perform(s,'record').ok,false);go(s,'weigh',3);go(s,'record');assert.ok(Math.abs(s.result.value-98.4)<1e-9);assert.match(records(s)[0][1],/16.4%/);});
+test('friability makes the student dedust before final weighing',()=>{const s=make('friability');go(s,'weighBefore');go(s,'load');go(s,'run');go(s,'finish');assert.equal(perform(s,'weighAfter').ok,false);go(s,'dedust');go(s,'weighAfter');go(s,'record');assert.ok(Math.abs(s.result.value-.91743119266)<1e-7);});
+test('fresh samples vary and incomplete records cannot be exported',()=>{const a=make('friability',0),b=make('friability',1);go(a,'weighBefore');go(b,'weighBefore');assert.notEqual(a.readings.before,b.readings.before);assert.equal(resultCsv(a),null);assert.throws(()=>make('constructor'));});
