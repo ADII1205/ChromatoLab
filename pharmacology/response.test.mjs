@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {effect,condition,ladder,trace,stats,toCsv} from './response.mjs';
+const rows=(p,s,cs=ladder)=>cs.map(c=>({c,series:s,response:effect(p,s,c)}));
+test('reference effect is 50% at its model midpoint',()=>assert.equal(effect('graded','A',10),50));
+test('competitive antagonism lowers modeled potency but preserves the maximum',()=>{assert.equal(condition('competitive','A').max,condition('competitive','B').max);assert.ok(effect('competitive','B',10)<effect('competitive','A',10));const r=[...rows('competitive','A'),...rows('competitive','B')];const ratio=stats(r,'B').estimate/stats(r,'A').estimate;assert.ok(ratio>3.3&&ratio<4.3);});
+test('partial agonist yields lower observed maximum',()=>{const a=stats(rows('partial','A'),'A'),b=stats(rows('partial','B'),'B');assert.ok(b.peak<60&&a.peak>98);});
+test('EC50 is withheld for truncated or sparse acquisitions',()=>{for(const cs of [[.1,.3,1],ladder.slice(0,7),ladder.slice(4)])assert.equal(stats(rows('competitive','B',cs),'B').estimate,null);});
+test('trace is sampled, peaks at wash, and decays afterward',()=>{const t=trace('graded','A',10);assert.equal(t.length,101);assert.equal(t[0][1],0);assert.equal(t[60][1],50);assert.ok(t.at(-1)[1]<2);});
+test('CSV uses fixed headers and validated finite values',()=>{const csv=toCsv('graded',rows('graded','A',[10]));assert.match(csv,/graded,Reference agonist,10,50\.000/);assert.throws(()=>effect('graded','A',NaN));assert.throws(()=>toCsv('graded',[{series:'A',c:-1,response:22}]));});
