@@ -1,5 +1,9 @@
 # ChromatoLab
 
+**[Open ChromatoLab Studio ↗](https://chromatolab-studio.vercel.app/)** · [Studio source and tests](studio/)
+
+Studio is the expanded B.Pharm workspace: a virtual thermal/mixing bench, 20 model materials, and a searchable library of 1,000 synthetic cases across 40 practical topics. The original TLC simulator remains available below.
+
 **[Open the live demo on Vercel ↗](https://chromatolab-tan.vercel.app/)** · [GitHub Pages mirror](https://adii1205.github.io/ChromatoLab/)
 
 **A browser-based thin-layer chromatography practice bench.** Pick a modeled mixture, vary solvent strength and sample load, watch the plate develop, then record a measured retention factor in a local notebook.
