@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {simulate,calculateRf,reportCsv,ORIGIN_MM,samples} from './engine.mjs';
+test('origin correction in Rf and invalid measurements',()=>{
+ assert.equal(calculateRf(10,30,50),.5);
+ for(const a of [[10,10,10],[10,9,50],[10,51,50],[10,NaN,50]])assert.equal(calculateRf(...a),null);
+ assert.equal(calculateRf(10,10,50),0);assert.equal(calculateRf(10,50,50),1);
+});
+test('all samples deterministic, sorted and constrained over parameter range',()=>{
+ for(const sample in samples)for(const strength of [0,42,100])for(const progress of [0,10,100]) {
+  const config={sample,strength,progress};const result=simulate(config);
+  assert.deepEqual(result,simulate(config));
+  assert.equal(result.spots.length,3);
+  assert.equal(result.pairs.length,2);
+  assert.ok(result.spots.every((a,i,spots)=>a.center>=ORIGIN_MM&&a.center<=result.front&&(!i||a.center>=spots[i-1].center)));
+  if(progress===0)assert.equal(result.front,ORIGIN_MM);
+  else for(const a of result.spots)assert.ok(Math.abs(calculateRf(ORIGIN_MM,a.center,result.front)-a.rf)<1e-10);
+ }
+});
+test('strength advances modeled spots while higher load widens them',()=>{
+ const a=simulate({strength:10,load:1}),b=simulate({strength:80,load:3});
+ assert.ok(b.spots.every((spot,i)=>spot.center>a.spots[i].center&&spot.width>a.spots[i].width));
+ const c=simulate({sample:'challenge',strength:42,load:1}),d=simulate({sample:'challenge',strength:42,load:3});
+ assert.ok(c.pairs.every((pair,i)=>pair.resolution>d.pairs[i].resolution));
+});
+test('CSV escapes quotes and retains measurement precision',()=>{
+ assert.match(reportCsv([{sample:'A"B',strength:50,origin:10,front:70,spot:42.72,rf:.545333}]),/"A""B","50","10.0","70.0","42.7","0.545"/);
+});
+
