@@ -1,6 +1,6 @@
 # ChromatoLab | Experimental Pharmacology
 
-[Open the virtual instrument](https://chromatolab-pharm.vercel.app/) · [Chemistry Studio](https://chromatolab-studio.vercel.app/) · [Original TLC simulator](https://chromatolab-tan.vercel.app/)
+[ChromatoLab homepage](https://chromatolab-pharm.vercel.app/) · [Open the virtual instrument](https://chromatolab-pharm.vercel.app/pharmacology.html) · [Chemistry Studio](https://chromatolab-studio.vercel.app/) · [Original TLC simulator](https://chromatolab-tan.vercel.app/)
 
 The instrument opens straight into a workspace: experiment setup on the left, signal trace, concentration–response curve, analysis, and acquisition log on the right. A single response can be recorded manually, or the remaining virtual concentrations can be acquired in sequence.
 

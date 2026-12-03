@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="450" viewBox="0 0 620 450">
+<defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#2e526c" stroke-width=".8"/></pattern><linearGradient id="water" x2="1" y2="1"><stop stop-color="#80d8f4" stop-opacity=".83"/><stop offset="1" stop-color="#245f9d" stop-opacity=".86"/></linearGradient></defs>
+<path d="M0 0h620v450H0z" fill="#132c43"/><path d="M14 15h592v420H14z" fill="url(#g)" stroke="#41647a"/>
+<g fill="#a7cada" font-family="monospace" font-size="13"><text x="29" y="46">CL / VIRTUAL INSTRUMENTS</text><text x="466" y="416">TEACHING MODEL</text><text x="119" y="377">BURETTE</text><text x="356" y="377">RESPONSE TRACE</text></g>
+<path d="M97 335h173M121 332V81h8v251m0-206h59v7h-59" stroke="#90bbd0" stroke-width="2" fill="none"/>
+<path d="M184 79h19v135l-7 13v20h-4v-20l-8-13Z" stroke="#a7d4e2" stroke-width="2" fill="#284c61"/><path d="M188 102h11v110l-6 10-5-10Z" fill="#68b9db"/>
+<path d="M185 111h7m-7 13h9m-9 13h7m-7 13h9m-9 13h7m-7 13h9m-9 13h7m-15 31h38" stroke="#adcbdb" stroke-width="1.4"/>
+<path d="M181 253h26v25l29 41q5 11-8 11h-69q-13 0-7-11l29-41Z" stroke="#c3e7ef" stroke-width="2" fill="#284c61"/><path d="M166 302h57l11 17q4 8-6 8h-68q-9 0-5-8z" fill="url(#water)"/><circle cx="194" cy="247" r="3.4" fill="#7adcfa"/>
+<rect x="331" y="126" width="222" height="195" rx="4" fill="#142f47" stroke="#78a8c0" stroke-width="2"/><path d="M355 153v139h174m-174-39h174m-174-36h174m-174-36h174m-128-25v136m42-136v136m43-136v136" fill="none" stroke="#3b637d"/>
+<path d="M357 277h19q8 0 13-13l16-71q4-14 10-9 5 3 9 18l13 31q4 9 18 9h10q9 0 13-11l8-25q5-16 10-12 6 5 10 24l11 17h9" fill="none" stroke="#91ddf0" stroke-width="3" stroke-linecap="round"/><path d="M357 282h32q12 0 20-17l15-32q5-10 10-8l16 26q5 7 15 7h60" fill="none" stroke="#f4b77f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="344" cy="138" r="3" fill="#9fd6ee"/><path d="M28 393h234m-234 8h111m351-333h87m-56 8h56" stroke="#4c7a95"/>
+</svg>

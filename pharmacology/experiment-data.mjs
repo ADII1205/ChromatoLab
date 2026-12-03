@@ -295,7 +295,7 @@ export const catalog=[
   ]
  ]
 ];
-export const simulations={"BP705P":{"0":["./wetlab.html","Related colorimetry simulator"],"2":["https://chromatolab-tan.vercel.app/","Open TLC simulator"]},"BP507P":{"0":["./","Open response simulator"],"1":["./","Open response simulator"],"2":["./","Open response simulator"]},"BP108P":{"2":["./practical.html?lab=titration","Open titration simulator"]},"BP407P":{"0":["./practical.html?lab=sieve","Open sieve simulator"]},"BP506P":{"1":["./practical.html?lab=friability","Open friability simulator"]}};
+export const simulations={"BP705P":{"0":["./wetlab.html","Related colorimetry simulator"],"2":["https://chromatolab-tan.vercel.app/","Open TLC simulator"]},"BP507P":{"0":["./pharmacology.html","Open response simulator"],"1":["./pharmacology.html","Open response simulator"],"2":["./pharmacology.html","Open response simulator"]},"BP108P":{"2":["./practical.html?lab=titration","Open titration simulator"]},"BP407P":{"0":["./practical.html?lab=sieve","Open sieve simulator"]},"BP506P":{"1":["./practical.html?lab=friability","Open friability simulator"]}};
 export const pdf='https://www.pci.gov.in/documents/1277/Syllabus_B_Pharm_Y4DhvIW.pdf';
 export function find(subject,q){
  const terms=q.toLowerCase().trim().split(/\s+/).filter(Boolean);
