@@ -27,3 +27,19 @@ test('CSV escapes quotes and retains measurement precision',()=>{
  assert.match(reportCsv([{sample:'A"B',strength:50,origin:10,front:70,spot:42.72,rf:.545333}]),/"A""B","50","10.0","70.0","42.7","0.545"/);
 });
 
+test('solvent front development is independent of mixture and load',()=>{
+ const first=simulate({sample:'ink',progress:25,load:1});
+ const second=simulate({sample:'pigment',progress:25,load:3});
+ const full=simulate({sample:'ink',progress:100,load:1});
+ assert.equal(first.front,second.front);
+ assert.equal(first.front-ORIGIN_MM,(full.front-ORIGIN_MM)/2);
+});
+test('loading changes spot width but not modeled retention or center',()=>{
+ const light=simulate({sample:'challenge',strength:42,progress:50,load:1});
+ const heavy=simulate({sample:'challenge',strength:42,progress:50,load:3});
+ for(let i=0;i<light.spots.length;i++){
+  assert.equal(light.spots[i].rf,heavy.spots[i].rf);
+  assert.equal(light.spots[i].center,heavy.spots[i].center);
+  assert.ok(heavy.spots[i].width>light.spots[i].width);
+ }
+});
