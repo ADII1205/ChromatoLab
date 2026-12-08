@@ -35,6 +35,13 @@ npm start
 
 Open http://localhost:8080/. The module scripts require an HTTP(S) static server. Deploy the repository root using Netlify or any static host. The sample titles and measurements remain in the browser; nothing is sent off-device. Notebook persistence uses local storage when available.
 
+## Troubleshooting and reproducibility
+
+- If the instrument does not load when opening `index.html` directly, use `npm start` and open the HTTP URL above instead. Browser module scripts need a static server.
+- Compare runs using the same modeled mixture, solvent strength and sample load. Change one setting at a time to isolate its effect.
+- If Rf is unavailable, develop the plate before measuring; the solvent front must have moved, and the reading must be within the developed region.
+- Export notebook readings to CSV before clearing browser site data or switching devices. Browser-local storage is not a cross-device backup.
+
 ## Model and limits
 
 The engine independently maps solvent strength and modeled retention onto a bounded sigmoid. The solvent front follows a square-root progression, and the spots broaden as development or load increases. The separation index is twice the gap between neighboring spot centers divided by the sum of their modeled widths. These choices support comparative exercises; they are **not calibrated for real compounds**, not a solvent recipe, and not suitable for identification, real lab measurements, or safety decisions.
