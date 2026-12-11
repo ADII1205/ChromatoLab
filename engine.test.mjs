@@ -43,3 +43,11 @@ test('loading changes spot width but not modeled retention or center',()=>{
   assert.ok(heavy.spots[i].width>light.spots[i].width);
  }
 });
+
+test('malformed simulation settings fall back to finite defaults',()=>{
+ const baseline=simulate();
+ assert.deepEqual(simulate(null),baseline);
+ assert.deepEqual(simulate({sample:'constructor',strength:NaN,progress:Infinity,load:null}),baseline);
+ assert.deepEqual(simulate({sample:'__proto__',strength:'',progress:'bad',load:undefined}),baseline);
+ assert.deepEqual(simulate({strength:'42',progress:'100',load:'1'}),baseline);
+});
