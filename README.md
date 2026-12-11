@@ -22,7 +22,7 @@ Studio is the expanded B.Pharm workspace: a virtual thermal/mixing bench, 20 mod
 4. Change solvent strength to move the group along the plate. Look for the best separation rather than the greatest motion.
 5. Export the notebook as CSV to compare readings outside the app.
 
-The measured ratio is **Rf = (spot position − origin) / (solvent front − origin)**. It is undefined until the front has moved, and readings outside the developed region are rejected. Measurement resolution is 0.1 mm.
+The measured ratio is **Rf = (spot position − origin) / (solvent front − origin)**. It is undefined until the front has moved, and readings outside the developed region are rejected. Measurement resolution is 0.1 mm. The bench also displays an illustrative Rf rounding interval based on the spot cursor's half-step (±0.05 mm), holding the simulated origin and solvent front fixed and clipping to the developed region. A shorter solvent travel produces a wider Rf interval for the same cursor resolution. This is not a confidence interval or a complete estimate of real experimental uncertainty.
 
 ## Run and test
 
