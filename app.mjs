@@ -1,4 +1,4 @@
-import {simulate,calculateRf,reportCsv,samples} from './engine.mjs';
+import {simulate,calculateRf,rfReadingInterval,reportCsv,samples} from './engine.mjs';
 const $=id=>document.getElementById(id);
 const inputs=['sample','strength','load','progress','reading','spot-select'];
 const value=id=>Number($(id).value);
@@ -18,6 +18,8 @@ function render(){
   $('front').textContent=run.front.toFixed(1);
   const rf=calculateRf(run.origin,value('reading'),run.front);
   $('rf').textContent=rf===null?'–':rf.toFixed(3);
+  const interval=rfReadingInterval(run.origin,value('reading'),run.front,Number($('reading').step));
+  $('rf-interval').textContent=interval===null?'Develop the plate and select a valid reading to estimate cursor rounding.':`Rf rounding interval: ${(Math.floor(interval.low*10000)/10000).toFixed(4)}–${(Math.ceil(interval.high*10000)/10000).toFixed(4)} (spot cursor only; origin and front held fixed).`;
   $('save').disabled=rf===null;
   $('caliper').disabled=run.front===run.origin;
   const tickMarks=Array.from({length:9},(_,i)=>i*10).map(mm=>'<line x1="39" y1="'+y(mm)+'" x2="48" y2="'+y(mm)+'" stroke="#8294b6"/><text x="33" y="'+(y(mm)+3)+'" text-anchor="end" fill="#b3bace">'+mm+'</text>').join('');

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {simulate,calculateRf,reportCsv,ORIGIN_MM,samples} from './engine.mjs';
+import {simulate,calculateRf,rfReadingInterval,reportCsv,ORIGIN_MM,samples} from './engine.mjs';
 test('origin correction in Rf and invalid measurements',()=>{
  assert.equal(calculateRf(10,30,50),.5);
  for(const a of [[10,10,10],[10,9,50],[10,51,50],[10,NaN,50]])assert.equal(calculateRf(...a),null);
@@ -50,4 +50,14 @@ test('malformed simulation settings fall back to finite defaults',()=>{
  assert.deepEqual(simulate({sample:'constructor',strength:NaN,progress:Infinity,load:null}),baseline);
  assert.deepEqual(simulate({sample:'__proto__',strength:'',progress:'bad',load:undefined}),baseline);
  assert.deepEqual(simulate({strength:'42',progress:'100',load:'1'}),baseline);
+});
+test('Rf cursor rounding interval scales with solvent travel and respects plate boundaries',()=>{
+ const a=rfReadingInterval(10,30,50);
+ assert.ok(Math.abs(a.low-.49875)<1e-12);
+ assert.ok(Math.abs(a.high-.50125)<1e-12);
+ const b=rfReadingInterval(10,15,20);
+ assert.ok(b.high-b.low>a.high-a.low);
+ assert.equal(rfReadingInterval(10,10,50).low,0);
+ assert.equal(rfReadingInterval(10,50,50).high,1);
+ for(const args of [[10,10,10],[10,9,50],[10,30,50,0],[10,30,50,NaN]])assert.equal(rfReadingInterval(...args),null);
 });
