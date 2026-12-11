@@ -9,9 +9,11 @@ export function calculateRf(origin,spot,front){
   if(![origin,spot,front].every(Number.isFinite)||front<=origin||spot<origin||spot>front) return null;
   return (spot-origin)/(front-origin);
 }
-export function simulate({sample='ink',strength=42,progress=100,load=1}={}){
-  const preset=samples[sample]??samples.ink;
-  const s=clamp(strength,0,100)/100,p=clamp(progress,0,100)/100,l=clamp(load,1,3);
+export function simulate(input={}){
+  const {sample='ink',strength=42,progress=100,load=1}=input&&typeof input==='object'?input:{};
+  const preset=typeof sample==='string'&&Object.hasOwn(samples,sample)?samples[sample]:samples.ink;
+  const numeric=(value,fallback)=>typeof value==='number'&&Number.isFinite(value)?value:typeof value==='string'&&value.trim()!==''&&Number.isFinite(Number(value))?Number(value):fallback;
+  const s=clamp(numeric(strength,42),0,100)/100,p=clamp(numeric(progress,100),0,100)/100,l=clamp(numeric(load,1),1,3);
   const front=ORIGIN_MM+62*Math.sqrt(p);
   const spots=preset.spots.map(a=>{
     const rf=clamp(1/(1+Math.exp(-(2.2+4.5*s-6.25*a.retention))),.02,.98);
