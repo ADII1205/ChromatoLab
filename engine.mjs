@@ -9,6 +9,12 @@ export function calculateRf(origin,spot,front){
   if(![origin,spot,front].every(Number.isFinite)||front<=origin||spot<origin||spot>front) return null;
   return (spot-origin)/(front-origin);
 }
+// Illustrative rounding interval for the spot cursor only, with fixed origin and front.
+export function rfReadingInterval(origin,spot,front,step=0.1){
+  if(calculateRf(origin,spot,front)===null||!Number.isFinite(step)||step<=0) return null;
+  const half=step/2;
+  return {low:calculateRf(origin,Math.max(origin,spot-half),front),high:calculateRf(origin,Math.min(front,spot+half),front)};
+}
 export function simulate(input={}){
   const {sample='ink',strength=42,progress=100,load=1}=input&&typeof input==='object'?input:{};
   const preset=typeof sample==='string'&&Object.hasOwn(samples,sample)?samples[sample]:samples.ink;
