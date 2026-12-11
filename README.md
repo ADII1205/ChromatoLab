@@ -24,6 +24,35 @@ Studio is the expanded B.Pharm workspace: a virtual thermal/mixing bench, 20 mod
 
 The measured ratio is **Rf = (spot position − origin) / (solvent front − origin)**. It is undefined until the front has moved, and readings outside the developed region are rejected. Measurement resolution is 0.1 mm. The bench also displays an illustrative Rf rounding interval based on the spot cursor's half-step (±0.05 mm), holding the simulated origin and solvent front fixed and clipping to the developed region. A shorter solvent travel produces a wider Rf interval for the same cursor resolution. This is not a confidence interval or a complete estimate of real experimental uncertainty.
 
+## JavaScript package
+
+The package exposes the existing deterministic TLC engine as `@adii1205/chromatolab`. Publication to GitHub Packages is a separate manual workflow; installation is available once a version is published and your account has package access.
+
+Configure your npm registry scope in a local `.npmrc`:
+
+```ini
+@adii1205:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+Use a GitHub personal access token (classic) with `read:packages` as the local `NODE_AUTH_TOKEN` environment variable. Never commit the token itself.
+
+```sh
+npm install @adii1205/chromatolab
+```
+
+```js
+import { calculateRf, rfReadingInterval, simulate } from '@adii1205/chromatolab';
+
+console.log(calculateRf(10, 30, 50)); // 0.5
+console.log(rfReadingInterval(10, 30, 50)); // cursor rounding bounds
+console.log(simulate({ sample: 'challenge', strength: 42 }).pairs);
+```
+
+All positions are in millimetres. Invalid Rf readings return `null`; the interval assumes a fixed origin and front. Simulations are educational models, not validated laboratory data. No runtime dependencies. Requires Node 20 or later.
+
+The repository currently has no explicit reuse license; package metadata preserves that status rather than granting new rights.
+
 ## Run and test
 
 No libraries, API keys, backend, or build step. Node 20+ and Python 3 are sufficient for local development.

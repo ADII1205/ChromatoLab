@@ -12,4 +12,11 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: node --check app.mjs
-
+      - name: Verify packaged library
+        run: |
+          tmp="$(mktemp -d)"
+          npm pack --pack-destination "$tmp"
+          cd "$tmp"
+          npm init -y
+          npm install --offline --ignore-scripts --no-audit --no-fund ./adii1205-chromatolab-*.tgz
+          node --input-type=module -e "import { calculateRf, rfReadingInterval, simulate } from '@adii1205/chromatolab'; import assert from 'node:assert/strict'; assert.equal(calculateRf(10, 30, 50), 0.5); assert.equal(rfReadingInterval(10, 10, 50).low, 0); assert.equal(simulate().spots.length, 3)"

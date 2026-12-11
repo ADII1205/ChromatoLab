@@ -1,12 +1,37 @@
 {
-  "name": "chromatolab",
+  "name": "@adii1205/chromatolab",
   "version": "1.0.0",
-  "private": true,
+  "private": false,
   "scripts": {
     "start": "python3 -m http.server 8080",
     "test": "node --test"
   },
   "engines": {
     "node": ">=20"
+  },
+  "description": "Dependency-free educational thin-layer chromatography calculations and deterministic simulations",
+  "type": "module",
+  "main": "./engine.mjs",
+  "exports": "./engine.mjs",
+  "files": [
+    "engine.mjs",
+    "docs/bench.svg"
+  ],
+  "author": "ADII1205",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ADII1205/ChromatoLab.git"
+  },
+  "homepage": "https://github.com/ADII1205/ChromatoLab#readme",
+  "keywords": [
+    "chromatography",
+    "tlc",
+    "education",
+    "simulation",
+    "pharmacy"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }
